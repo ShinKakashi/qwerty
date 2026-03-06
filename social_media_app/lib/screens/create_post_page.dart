@@ -23,7 +23,7 @@ class _CreatePostPageState extends State<CreatePostPage> {
     // ⭐ MARK'S NOTE: GUMAGAWA AKO NG 'MAP' OBJECT PARA SA BAGONG POST. 
     final newPost = {
       "type": "text",
-      "username": "Mark Evangelista", // 👈 ETO YUNG PANGALAN MO NA LILITAW SA POST.
+      "username": currentUserData["name"], // 👈 ETO YUNG PANGALAN MO NA LILITAW SA POST.
       "avatarUrl": myAvatarUrl,
       "content": _contentController.text,
       "timestamp": "Just now",
@@ -74,8 +74,8 @@ class _CreatePostPageState extends State<CreatePostPage> {
                       CircleAvatar(backgroundImage: NetworkImage(myAvatarUrl)),
                       const SizedBox(width: 15),
                       // ⭐ MARK'S NOTE: NILAGAY KO YUNG PANGALAN MO DITO PARA VISIBLE SA SCREEN.
-                      const Text(
-                        "Mark Evangelista", 
+                      Text(
+                        currentUserData["name"], 
                         style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)
                       ),
                     ],

@@ -8,10 +8,19 @@ const String sejeongAvatarUrl = "https://images.unsplash.com/photo-1511044568932
 // GINAWA KONG EMPTY ANG BIO AT INTERESTS PARA IKAW NA MAG-ADD SA APP.
 Map<String, dynamic> currentUserData = {
   "name": "Mark Evangelista",
+  "email": "",
   "bio": "", 
   "interests": [], 
   "isPrivate": false,
   "avatarUrl": myAvatarUrl,
+  "isRegistered": false, // Flag to track if user has registered
+};
+
+// Store registered credentials for validation
+Map<String, String> registeredCredentials = {
+  "username": "",
+  "email": "",
+  "password": "",
 };
 
 // List ito ng mga lilitaw sa stories bar.

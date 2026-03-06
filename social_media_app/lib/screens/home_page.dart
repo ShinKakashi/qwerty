@@ -29,7 +29,7 @@ class _HomePageState extends State<HomePage> {
           ),
         ],
       ),
-      drawer: const AppDrawer(),
+      drawer: AppDrawer(key: ValueKey(currentUserData["email"])),
       floatingActionButton: FloatingActionButton(
         onPressed: () {
           Navigator.push(

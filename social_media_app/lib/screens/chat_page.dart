@@ -123,7 +123,7 @@ class _ChatPageState extends State<ChatPage> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text("Reply to ${user['username']}", style: const TextStyle(fontWeight: FontWeight.bold)),
+            Text(" Reply to ${user['username']}", style: const TextStyle(fontWeight: FontWeight.bold)),
             const SizedBox(height: 15),
             TextField(
               controller: controller,

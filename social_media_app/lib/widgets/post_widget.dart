@@ -66,7 +66,7 @@ class _PostWidgetState extends State<PostWidget> {
   // Mark's Note: Eto yung lalabas na menu sa baba kapag pinindot yung tatlong dot.
   // Nilagyan ko ng check para siguradong ako lang (Mark) ang pwedeng mag-remove ng sarili kong post.
   void _showMoreOptions() {
-    final bool isMyPost = widget.post["username"] == "Mark Evangelista" || widget.post["username"] == "You";
+    final bool isMyPost = widget.post["username"] == currentUserData["name"] || widget.post["username"] == "You";
     
     showModalBottomSheet(
       context: context,
@@ -118,7 +118,7 @@ class _PostWidgetState extends State<PostWidget> {
     int likesCount = widget.post["likes"] ?? 0;
     int totalComments = _getTotalComments(widget.post["replies"] ?? []);
     
-    String displayAvatar = (widget.post["username"] == "Mark Evangelista" || widget.post["username"] == "You")
+    String displayAvatar = (widget.post["username"] == currentUserData["name"] || widget.post["username"] == "You")
         ? myAvatarUrl 
         : (widget.post["avatarUrl"] ?? "");
 

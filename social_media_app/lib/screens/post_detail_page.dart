@@ -38,7 +38,7 @@ class _PostDetailPageState extends State<PostDetailPage> {
 
     setState(() {
       final newComment = {
-        "username": "Mark Evangelista",
+        "username": currentUserData["name"],
         "avatarUrl": myAvatarUrl,
         "text": _commentController.text,
         "likes": 0,

@@ -4,9 +4,14 @@ import '../screens/profile_page.dart';
 import '../data/mock_data.dart';
 
 // ⭐ ETO YUNG MENU NA LUMALABAS SA GILID (BURGER MENU).
-class AppDrawer extends StatelessWidget {
+class AppDrawer extends StatefulWidget {
   const AppDrawer({super.key});
 
+  @override
+  State<AppDrawer> createState() => _AppDrawerState();
+}
+
+class _AppDrawerState extends State<AppDrawer> {
   @override
   Widget build(BuildContext context) {
     return Drawer(
@@ -16,13 +21,13 @@ class AppDrawer extends StatelessWidget {
           UserAccountsDrawerHeader(
             decoration: const BoxDecoration(color: Colors.black),
             currentAccountPicture: CircleAvatar(
-              backgroundImage: NetworkImage(myAvatarUrl),
+              backgroundImage: NetworkImage(currentUserData["avatarUrl"] ?? myAvatarUrl),
             ),
-            accountName: const Text(
-              "Mark Evangelista", 
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)
+            accountName: Text(
+              currentUserData["name"] ?? "User", 
+              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18)
             ),
-            accountEmail: const Text("mark.evangelista@gmail.com"),
+            accountEmail: Text(currentUserData["email"] ?? "user@gmail.com"),
           ),
 
           // ⭐ MGA MENU ITEMS (MAGKAKASAMA NA SILA DITO).
@@ -67,8 +72,7 @@ class AppDrawer extends StatelessWidget {
             leading: const Icon(Icons.logout, color: Colors.red),
             title: const Text("Logout", style: TextStyle(color: Colors.red)),
             onTap: () {
-              Navigator.pop(context);
-              ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Logged out successfully")));
+              Navigator.of(context).pushNamedAndRemoveUntil('/login', (route) => false);
             },
           ),
         ],

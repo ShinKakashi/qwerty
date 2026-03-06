@@ -47,7 +47,7 @@ class _ProfilePageState extends State<ProfilePage> {
 
   @override
   Widget build(BuildContext context) {
-    final userPosts = posts.where((p) => p["username"] == "Mark Evangelista" || p["username"] == "You").toList();
+    final userPosts = posts.where((p) => p["username"] == currentUserData["name"] || p["username"] == "You").toList();
     final isDarkMode = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(

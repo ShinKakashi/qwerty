@@ -4,6 +4,7 @@ import 'screens/reels_page.dart';
 import 'screens/chat_page.dart';
 import 'screens/notifications_page.dart';
 import 'screens/create_post_page.dart';
+import 'screens/login_page.dart';
 import 'data/mock_data.dart';
 
 final ValueNotifier<ThemeMode> themeNotifier = ValueNotifier(ThemeMode.light);
@@ -32,7 +33,11 @@ class MyApp extends StatelessWidget {
             colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple, brightness: Brightness.dark),
           ),
           themeMode: currentMode,
-          home: const MainScreen(),
+          initialRoute: '/login',
+          routes: {
+            '/login': (context) => const LoginPage(),
+            '/home': (context) => const MainScreen(),
+          },
         );
       },
     );
